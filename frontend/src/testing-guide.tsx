@@ -24,6 +24,7 @@ export function TestingGuide() {
         <a href="#/login" className="button primary">Continue to sign in</a>
       </header>
       <section className="panel section"><h2>Demo accounts</h2>
+        {import.meta.env.MODE==='private'&&<p>These credentials work in the local demo. On this site, sign in with your assigned vendor or reviewer account.</p>}
         <div className="guide-accounts">{accounts.map(([role,email,password])=><div key={email}>
           <h3>{role}</h3><dl><dt>Email</dt><dd>{email}</dd><dt>Password</dt><dd><code>{password}</code></dd></dl>
         </div>)}</div>

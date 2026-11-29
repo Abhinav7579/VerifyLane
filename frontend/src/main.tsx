@@ -7,8 +7,6 @@ import { Badge, Brand, capitalize, caseUrl, date, Empty, Notice, Ownership } fro
 import { TestingGuide } from './testing-guide.js'
 import './styles.css'
 
-const showDemoGuide = import.meta.env.MODE !== 'private'
-
 function Login({onLogin}:{onLogin:(user:User)=>void}) {
   const [error,setError] = useState('')
   const [busy,setBusy] = useState(false)
@@ -34,7 +32,7 @@ function Login({onLogin}:{onLogin:(user:User)=>void}) {
     </aside>
     <main className="login-main">
       <form className="login-form" onSubmit={submit}>
-        {showDemoGuide&&<a href="#/guide">Testing guide</a>}<h2>Sign in</h2><p>Use your vendor or reviewer account.</p>
+        <a href="#/guide">Testing guide</a><h2>Sign in</h2><p>Use your vendor or reviewer account.</p>
         {error&&<Notice tone="error">{error}</Notice>}
         <label>Email address<input name="email" type="email" autoComplete="username" placeholder="you@example.test" required/></label>
         <label>Password<input name="password" type="password" autoComplete="current-password" placeholder="Enter your password" required/></label>
@@ -139,7 +137,7 @@ function App() {
     try {await api('/auth/logout','POST',{});location.hash='';setUser(null)}
     catch (err) {setError(errorText(err))}
   }
-  if (showDemoGuide && (!hash || hash==='#' || hash==='#/guide')) return <TestingGuide/>
+  if (['','#','#/','#/guide'].includes(hash)) return <TestingGuide/>
   if (user===undefined) return <main className="boot"><Brand/><p role="status">Loading workspace…</p></main>
   if (!user || hash==='#/login') return <Login onLogin={member=>{setUser(member);setError('');if(hash==='#/login')location.hash='/workspace'}}/>
   const [pathname,search] = hash.split('?')
