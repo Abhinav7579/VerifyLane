@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.data/
+.git/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+node_modules/
+dist/
+test-results/
